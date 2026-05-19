@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Arrays</title>
+</head>
+<body>
+  <h2>Contoh JavaScript Arrays</h2>
+
+  <button onclick="tampilkanArray()">Tampilkan Array</button>
+  <button onclick="manipulasiArray()">Manipulasi Array</button>
+
+  <div id="arrayOutput"></div>
+
+  <script>
+    let students = ["Budi", "Siti", "Ahmad", "Dewi"];
+
+    function tampilkanArray() {
+      let output = document.getElementById("arrayOutput");
+
+      output.innerHTML = `
+        <h3>Array Students:</h3>
+        <p>Isi Array: [${students.join(", ")}]</p>
+        <p>Jumlah Element: ${students.length}</p>
+        <p>Element Pertama: ${students[0]}</p>
+        <p>Element Terakhir: ${students[students.length - 1]}</p>
+      `;
+    }
+
+    function manipulasiArray() {
+      let output = document.getElementById("arrayOutput");
+
+      students.push("Rina");
+      students.unshift("Joko");
+      let removed = students.pop();
+
+      output.innerHTML = `
+        <h3>Setelah Manipulasi:</h3>
+        <p>Array: [${students.join(", ")}]</p>
+        <p>Terhapus: ${removed}</p>
+        <p>Sorted: [${students.sort().join(", ")}]</p>
+        <p>Reverse: [${students.reverse().join(", ")}]</p>
+      `;
+    }
+  </script>
+</body>
+</html>

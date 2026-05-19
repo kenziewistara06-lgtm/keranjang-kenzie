@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang Kenzie</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#fff7f2;
+    color:#2b2b2b;
+}
+
+/* ================= HEADER ================= */
+
+.top-banner{
+    width:100%;
+    height:300px;
+    overflow:hidden;
+}
+
+.top-banner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-section{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:end;
+    gap:20px;
+    padding:0 20px;
+    margin-top:-70px;
+}
+
+.profile-pic{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    border:5px solid white;
+    object-fit:cover;
+    background:white;
+}
+
+.profile-info{
+    padding-bottom:15px;
+}
+
+.profile-info h1{
+    font-size:2.5rem;
+    font-weight:800;
+}
+
+.profile-info p{
+    margin-top:6px;
+    color:#666;
+    line-height:1.5;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+/* ================= ADD CARD ================= */
+
+.add-card{
+    background:white;
+    border-radius:30px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+}
+
+.add-card h2{
+    margin-bottom:20px;
+}
+
+.input-group{
+    display:grid;
+    grid-template-columns:
+    1.5fr
+    120px
+    100px
+    160px
+    1.5fr
+    auto;
+
+    gap:12px;
+}
+
+.input-group input,
+.input-group select{
+
+    padding:14px;
+    border-radius:15px;
+    border:1px solid #ddd;
+    outline:none;
+    background:white;
+}
+
+.input-group button{
+    border:none;
+    border-radius:15px;
+    background:#ff7b54;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    padding:14px;
+    transition:0.2s;
+}
+
+.input-group button:hover{
+    background:#ff5e2e;
+}
+
+/* ================= FILTER ================= */
+
+.filters{
+    display:flex;
+    gap:10px;
+    margin:25px 0;
+    flex-wrap:wrap;
+}
+
+.filter-btn{
+    border:none;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    background:#ffe1d6;
+    font-weight:600;
+}
+
+.filter-btn.active{
+    background:#ff7b54;
+    color:white;
+}
+
+/* ================= SHOPPING LIST ================= */
+
+.shopping-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.item-card{
+    background:white;
+    border-radius:25px;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 6px 15px rgba(0,0,0,0.05);
+}
+
+.item-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.item-icon{
+    font-size:2rem;
+}
+
+.item-name{
+    font-weight:700;
+    font-size:1.1rem;
+}
+
+.item-name.done{
+    text-decoration:line-through;
+    opacity:0.5;
+}
+
+.item-detail{
+    color:#666;
+    margin-top:4px;
+    font-size:0.9rem;
+}
+
+.qty-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:8px;
+}
+
+.qty-btn{
+    border:none;
+    background:#ffe1d6;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.shop-link{
+    display:inline-block;
+    margin-top:10px;
+    text-decoration:none;
+    background:#fff1e9;
+    padding:7px 12px;
+    border-radius:12px;
+    color:#ff6b3d;
+    font-size:0.8rem;
+    font-weight:600;
+}
+
+.item-actions{
+    display:flex;
+    gap:10px;
+}
+
+.action-btn{
+    border:none;
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.buy-btn{
+    background:#d4f8d4;
+}
+
+.delete-btn{
+    background:#ffd6d6;
+}
+
+/* ================= ANALYTICS ================= */
+
+.analytics{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.analytics-card{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.05);
+}
+
+.analytics-card h3{
+    margin-bottom:20px;
+}
+
+.stat-box{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px dashed #ddd;
+}
+
+.stat-box:last-child{
+    border:none;
+}
+
+.big-total{
+    margin-top:20px;
+    background:#fff1ea;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.big-total h2{
+    margin-top:10px;
+    color:#ff6b3d;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    text-align:center;
+    padding:50px;
+    color:#777;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:950px){
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .input-group{
+        grid-template-columns:1fr;
+    }
+
+    .profile-section{
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+    }
+
+    .item-card{
+        flex-direction:column;
+        align-items:start;
+        gap:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<div class="top-banner">
+
+    <!-- GANTI DENGAN GAMBAR HEADER KAMU -->
+    <img src="header.jpg">
+
+</div>
+
+<div class="profile-section">
+
+    <!-- GANTI FOTO PROFILE -->
+    <img src="profil.jpg" class="profile-pic">
+
+    <div class="profile-info">
+
+        <h1>🛒 Keranjang Kenzie</h1>
+
+        <p>
+            AYOOO HEMAT KENZIE!!.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+<div class="dashboard">
+
+    <!-- ================= LEFT ================= -->
+
+    <div>
+
+        <!-- ADD ITEM -->
+
+        <div class="add-card">
+
+            <h2>➕ Tambah Item</h2>
+
+            <div class="input-group">
+
+                <input
+                type="text"
+                id="itemName"
+                placeholder="Nama Item">
+
+                <input
+                type="number"
+                id="itemPrice"
+                placeholder="Harga">
+
+                <input
+                type="number"
+                id="itemQty"
+                placeholder="Qty">
+
+                <select id="itemCategory">
+
+                    <option value="fashion">Fashion</option>
+
+                    <option value="food">Food</option>
+
+                    <option value="beauty">Beauty</option>
+
+                    <option value="gaming">Gaming</option>
+
+                    <option value="book">Book</option>
+
+                    <option value="travel">Travel</option>
+
+                </select>
+
+                <input
+                type="text"
+                id="itemLink"
+                placeholder="Link Shopee / Tokopedia">
+
+                <button onclick="addItem()">
+                    Tambah
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- FILTER -->
+
+        <div class="filters">
+
+            <button
+            class="filter-btn active"
+            onclick="setFilter('all')">
+
+                Semua
+
+            </button>
+
+            <button
+            class="filter-btn"
+            onclick="setFilter('pending')">
+
+                Belum Dibeli
+
+            </button>
+
+            <button
+            class="filter-btn"
+            onclick="setFilter('bought')">
+
+                Sudah Dibeli
+
+            </button>
+
+        </div>
+
+        <!-- SHOPPING LIST -->
+
+        <div
+        id="shoppingList"
+        class="shopping-list">
+
+        </div>
+
+    </div>
+
+    <!-- ================= RIGHT ================= -->
+
+    <div class="analytics">
+
+        <div class="analytics-card">
+
+            <h3>📊 Cart Analytics</h3>
+
+            <div class="stat-box">
+                <span>Total Item</span>
+                <strong id="totalItem">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>Sudah Dibeli</span>
+                <strong id="boughtItem">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>Belum Dibeli</span>
+                <strong id="pendingItem">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>Total Quantity</span>
+                <strong id="totalQty">0</strong>
+            </div>
+
+            <div class="big-total">
+
+                💰 Total Checkout
+
+                <h2 id="totalPrice">
+                    Rp 0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ================= DATA ================= */
+
+let shoppingItems = [];
+
+let currentFilter = "all";
+
+/* ================= ICON CATEGORY ================= */
+
+function getIcon(category){
+
+    if(category === "fashion") return "👕";
+
+    if(category === "food") return "🍔";
+
+    if(category === "beauty") return "💄";
+
+    if(category === "gaming") return "🎮";
+
+    if(category === "book") return "📚";
+
+    if(category === "travel") return "✈️";
+
+    return "🛒";
+}
+
+/* ================= ADD ITEM ================= */
+
+function addItem(){
+
+    const name =
+    document.getElementById("itemName")
+    .value.trim();
+
+    const price =
+    parseInt(
+    document.getElementById("itemPrice")
+    .value);
+
+    const qty =
+    parseInt(
+    document.getElementById("itemQty")
+    .value);
+
+    const category =
+    document.getElementById("itemCategory")
+    .value;
+
+    const link =
+    document.getElementById("itemLink")
+    .value;
+
+    if(name === "" || isNaN(price) || isNaN(qty)){
+
+        alert("Isi semua data terlebih dahulu");
+
+        return;
+    }
+
+    shoppingItems.push({
+
+        id: Date.now(),
+
+        name: name,
+
+        price: price,
+
+        quantity: qty,
+
+        category: category,
+
+        purchased: false,
+
+        link: link
+
+    });
+
+    document.getElementById("itemName").value = "";
+
+    document.getElementById("itemPrice").value = "";
+
+    document.getElementById("itemQty").value = "";
+
+    document.getElementById("itemLink").value = "";
+
+    renderItems();
+}
+
+/* ================= RENDER ITEMS ================= */
+
+function renderItems(){
+
+    const container =
+    document.getElementById("shoppingList");
+
+    let filteredItems =
+    shoppingItems.filter(item => {
+
+        if(currentFilter === "pending"){
+
+            return !item.purchased;
+        }
+
+        if(currentFilter === "bought"){
+
+            return item.purchased;
+        }
+
+        return true;
+    });
+
+    if(filteredItems.length === 0){
+
+        container.innerHTML = `
+            <div class="empty">
+                ✨ Tidak ada item ✨
+            </div>
+        `;
+
+        updateAnalytics();
+
+        return;
+    }
+
+    let html = "";
+
+    filteredItems.forEach(item => {
+
+        html += `
+
+        <div class="item-card">
+
+            <div class="item-left">
+
+                <div class="item-icon">
+
+                    ${getIcon(item.category)}
+
+                </div>
+
+                <div>
+
+                    <div class="item-name
+                    ${item.purchased ? 'done' : ''}">
+
+                        ${item.name}
+
+                    </div>
+
+                    <div class="item-detail">
+
+                        Rp ${item.price.toLocaleString()}
+                        / item
+
+                    </div>
+
+                    <div class="qty-box">
+
+                        <button
+                        class="qty-btn"
+                        onclick="decreaseQty(${item.id})">
+
+                            -
+
+                        </button>
+
+                        <span>
+
+                            ${item.quantity}
+
+                        </span>
+
+                        <button
+                        class="qty-btn"
+                        onclick="increaseQty(${item.id})">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+                    <a
+                    href="${item.link}"
+                    target="_blank"
+                    class="shop-link">
+
+                        🛍️ Open Link
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="item-actions">
+
+                <button
+                class="action-btn buy-btn"
+                onclick="toggleBought(${item.id})">
+
+                    ${item.purchased
+                    ? "Undo"
+                    : "Bought"}
+
+                </button>
+
+                <button
+                class="action-btn delete-btn"
+                onclick="deleteItem(${item.id})">
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+
+    container.innerHTML = html;
+
+    updateAnalytics();
+}
+
+/* ================= DELETE ================= */
+
+function deleteItem(id){
+
+    shoppingItems =
+    shoppingItems.filter(item => item.id !== id);
+
+    renderItems();
+}
+
+/* ================= TOGGLE BOUGHT ================= */
+
+function toggleBought(id){
+
+    shoppingItems.forEach(item => {
+
+        if(item.id === id){
+
+            item.purchased = !item.purchased;
+        }
+
+    });
+
+    renderItems();
+}
+
+/* ================= QTY ================= */
+
+function increaseQty(id){
+
+    shoppingItems.forEach(item => {
+
+        if(item.id === id){
+
+            item.quantity++;
+
+        }
+
+    });
+
+    renderItems();
+}
+
+function decreaseQty(id){
+
+    shoppingItems.forEach(item => {
+
+        if(item.id === id && item.quantity > 1){
+
+            item.quantity--;
+
+        }
+
+    });
+
+    renderItems();
+}
+
+/* ================= FILTER ================= */
+
+function setFilter(filter){
+
+    currentFilter = filter;
+
+    document.querySelectorAll(".filter-btn")
+    .forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+    if(filter === "all"){
+
+        document.querySelectorAll(".filter-btn")[0]
+        .classList.add("active");
+    }
+
+    if(filter === "pending"){
+
+        document.querySelectorAll(".filter-btn")[1]
+        .classList.add("active");
+    }
+
+    if(filter === "bought"){
+
+        document.querySelectorAll(".filter-btn")[2]
+        .classList.add("active");
+    }
+
+    renderItems();
+}
+
+/* ================= ANALYTICS ================= */
+
+function updateAnalytics(){
+
+    let filteredItems =
+    shoppingItems.filter(item => {
+
+        if(currentFilter === "pending"){
+
+            return !item.purchased;
+        }
+
+        if(currentFilter === "bought"){
+
+            return item.purchased;
+        }
+
+        return true;
+    });
+
+    const totalItem =
+    filteredItems.length;
+
+    const boughtItem =
+    filteredItems.filter(item =>
+    item.purchased).length;
+
+    const pendingItem =
+    filteredItems.filter(item =>
+    !item.purchased).length;
+
+    let totalQty = 0;
+
+    let totalPrice = 0;
+
+    filteredItems.forEach(item => {
+
+        totalQty += item.quantity;
+
+        totalPrice +=
+        item.price * item.quantity;
+
+    });
+
+    document.getElementById("totalItem")
+    .innerText = totalItem;
+
+    document.getElementById("boughtItem")
+    .innerText = boughtItem;
+
+    document.getElementById("pendingItem")
+    .innerText = pendingItem;
+
+    document.getElementById("totalQty")
+    .innerText = totalQty;
+
+    document.getElementById("totalPrice")
+    .innerText =
+    "Rp " + totalPrice.toLocaleString();
+}
+
+/* ================= DEMO DATA ================= */
+
+shoppingItems.push(
+
+{
+    id:1,
+    name:"Oversize Hoodie",
+    price:150000,
+    quantity:2,
+    category:"fashion",
+    purchased:false,
+    link:"https://shopee.co.id/"
+},
+
+{
+    id:2,
+    name:"Lip Tint",
+    price:85000,
+    quantity:1,
+    category:"beauty",
+    purchased:true,
+    link:"https://tokopedia.com/"
+},
+
+{
+    id:3,
+    name:"Burger Combo",
+    price:45000,
+    quantity:3,
+    category:"food",
+    purchased:false,
+    link:"https://gofood.co.id/"
+},
+
+{
+    id:4,
+    name:"Travel Bag",
+    price:275000,
+    quantity:1,
+    category:"travel",
+    purchased:false,
+    link:"https://traveloka.com/"
+}
+
+);
+
+renderItems();
+
+</script>
+
+</body>
+</html>
